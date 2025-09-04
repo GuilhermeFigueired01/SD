@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado da Pesquisa</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Resultado da Pesquisa</h2>
+        <div class="list-group">
+            <ul th:if="${#lists.isEmpty(lista_urls)}">
+                <li class="list-group-item">Nenhum resultado encontrado.</li>
+            </ul>
+            <ul th:if="${!#lists.isEmpty(lista_urls)}" th:each="url : ${lista_urls}" class="list-group">
+                <li th:text="${url}" class="list-group-item"></li>
+            </ul>
+        </div>
+        <a th:href="@{/}">Voltar para o menu</a>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
